@@ -1,0 +1,13 @@
+{
+  "name": "ilgee",
+  "version": "1.0.0",
+  "description": "Fast, zero-dependency file sharing (parallel chunked uploads, password, expiry, ZIP download)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/e2e.js"
+  },
+  "engines": { "node": ">=18.15" },
+  "license": "MIT"
+}

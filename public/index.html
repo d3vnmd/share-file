@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c16">
+<meta name="color-scheme" content="dark">
+<title>Ilgee — Том файлаа хормын дотор илгээ</title>
+<meta name="description" content="Бүртгэлгүйгээр том файлаа хурдан, аюулгүй илгээ. Холбоосоо хуваалцахад л болно.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css?v=__V__">
+<script src="/app.js?v=__V__" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <div class="grid"></div>
+</div>
+
+<header class="top">
+  <a href="/" class="brand" data-link>
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M9 16.5 22.5 9.5 19 23l-3.6-4.4L9 16.5Z" fill="#fff"/><path d="m15.4 18.6 7.1-9.1" stroke="#7c5cff" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span>Ilgee</span>
+  </a>
+  <span class="pill-badge"><i></i>Бүртгэл шаардлагагүй</span>
+</header>
+
+<main class="layout">
+  <section class="hero">
+    <h1>Том файлаа<br><span class="grad">хормын дотор</span> илгээ</h1>
+    <p class="lead">Чирээд оруул, холбоосоо хуваалц. Файлууд зэрэгцээ хэсэгчлэн хуулагддаг тул интернэтийнхээ хурдыг бүрэн ашиглана.</p>
+    <ul class="feats">
+      <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><div><b>Маш хурдан</b><small>Зэрэгцээ chunk upload</small></div></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Нууц үг</b><small>Хүссэн үедээ хамгаал</small></div></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Автоматаар устана</b><small>1–14 хоногийн дараа</small></div></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>Хаанаас ч</b><small>Утас, таблет, компьютер</small></div></li>
+    </ul>
+  </section>
+
+  <section class="card" id="card" aria-live="polite">
+
+    <!-- PICK -->
+    <div class="view" data-view="pick">
+      <label class="dropzone" id="dropzone" tabindex="0">
+        <input type="file" id="fileInput" multiple>
+        <span class="dz-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="dz-text">
+          <span class="dz-title">Файлаа энд чирж оруул</span>
+          <span class="dz-sub">эсвэл <u>сонгох</u> · <span id="limitText">20 GB хүртэл</span></span>
+        </span>
+      </label>
+      <input type="file" id="dirInput" webkitdirectory multiple hidden>
+
+      <div class="filebar" id="filebar">
+        <span id="fileSummary"></span>
+        <span class="filebar-actions">
+          <button type="button" class="link-btn" id="addDirBtn">+ Хавтас</button>
+          <button type="button" class="link-btn danger" id="clearBtn">Цэвэрлэх</button>
+        </span>
+      </div>
+      <ul class="files" id="fileList"></ul>
+
+      <div class="field">
+        <span class="label">Хадгалах хугацаа</span>
+        <div class="seg" id="expiry" role="radiogroup" aria-label="Хадгалах хугацаа"><i class="seg-pill"></i></div>
+      </div>
+
+      <button type="button" class="more-toggle" id="moreToggle" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        Нууц үг, гарчиг, зурвас нэмэх
+      </button>
+      <div class="collapse" id="more">
+        <div class="collapse-inner">
+          <input class="input" id="title" maxlength="120" placeholder="Гарчиг (заавал биш)" autocomplete="off">
+          <textarea class="input" id="message" maxlength="1000" rows="2" placeholder="Зурвас (заавал биш)"></textarea>
+          <div class="pw">
+            <input class="input" id="password" type="password" maxlength="200" placeholder="Нууц үг (заавал биш)" autocomplete="new-password">
+            <button type="button" class="pw-eye" id="pwEye" aria-label="Нууц үг харах"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary big" id="sendBtn" disabled>
+        <span>Илгээх</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <div class="recent" id="recent" hidden>
+        <div class="recent-head">Сүүлд илгээсэн</div>
+        <ul id="recentList"></ul>
+      </div>
+    </div>
+
+    <!-- UPLOADING -->
+    <div class="view center" data-view="upload">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" stroke="url(#rg)"/>
+        </svg>
+        <div class="ring-txt"><b id="pct">0</b><span>%</span></div>
+      </div>
+      <h2 id="upTitle">Илгээж байна…</h2>
+      <p class="muted small" id="upFile">&nbsp;</p>
+      <div class="stats">
+        <div><span>Хурд</span><b id="spd">—</b></div>
+        <div><span>Илгээсэн</span><b id="sent">—</b></div>
+        <div><span>Үлдсэн</span><b id="eta">—</b></div>
+      </div>
+      <button type="button" class="btn ghost" id="cancelBtn">Цуцлах</button>
+    </div>
+
+    <!-- DONE -->
+    <div class="view center" data-view="done">
+      <div class="check" id="check">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="m20 33 8 8 16-18"/></svg>
+        <div class="burst" id="burst"></div>
+      </div>
+      <h2>Бэлэн боллоо!</h2>
+      <p class="muted" id="doneInfo"></p>
+      <div class="linkbox">
+        <input id="linkOut" readonly aria-label="Холбоос">
+        <button type="button" class="btn primary" id="copyBtn"><span>Хуулах</span></button>
+      </div>
+      <div class="row2">
+        <button type="button" class="btn ghost" id="shareBtn">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Хуваалцах
+        </button>
+        <a class="btn ghost" id="openBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Нээх
+        </a>
+      </div>
+      <button type="button" class="link-btn again" id="againBtn">+ Шинээр илгээх</button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="view center" data-view="loading">
+      <div class="spinner"></div>
+      <p class="muted">Ачаалж байна…</p>
+    </div>
+
+    <!-- DOWNLOAD -->
+    <div class="view" data-view="dl">
+      <div class="dl-head">
+        <span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></span>
+        <div class="dl-headtxt">
+          <h2 id="dlTitle">Танд файл ирлээ</h2>
+          <p class="muted small" id="dlMeta"></p>
+        </div>
+      </div>
+      <p class="dl-msg" id="dlMsg" hidden></p>
+      <ul class="files dl" id="dlList"></ul>
+      <a class="btn primary big" id="dlAll" download>
+        <svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+        <span id="dlAllTxt">Бүгдийг татах</span>
+      </a>
+      <p class="muted small center-txt" id="dlExp"></p>
+    </div>
+
+    <!-- LOCKED -->
+    <div class="view center" data-view="lock">
+      <span class="big-ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <h2>Нууц үгээр хамгаалагдсан</h2>
+      <p class="muted">Файлуудыг харахын тулд нууц үгээ оруулна уу.</p>
+      <form class="lock-form" id="lockForm">
+        <input class="input" id="lockPw" type="password" placeholder="Нууц үг" autocomplete="current-password" required>
+        <button class="btn primary" type="submit">Нээх</button>
+      </form>
+    </div>
+
+    <!-- NOT FOUND -->
+    <div class="view center" data-view="notfound">
+      <span class="big-ico warn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span>
+      <h2>Холбоос олдсонгүй</h2>
+      <p class="muted">Хугацаа нь дууссан эсвэл устгагдсан байж магадгүй.</p>
+      <a href="/" class="btn primary" data-link>Файл илгээх</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">© <span id="year"></span> Ilgee · Файлууд хугацаа дуусахад автоматаар устна</footer>
+
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+  <div class="drop-box">
+    <span class="dz-icon"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+    <b>Энд тавина уу</b>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
